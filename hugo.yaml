@@ -1,6 +1,6 @@
-baseURL: https://ak-debug.github.io/
+baseURL: https://breakandtrace.com/
 locale: en-us
-title: Akshit Kathuria
+title: Break & Trace
 theme: PaperMod
 
 enableRobotsTXT: true
@@ -14,7 +14,7 @@ minify:
 
 params:
   env: production
-  title: Akshit Kathuria
+  title: Break & Trace
   description: "Security writeups, CTF solutions, and notes on offensive security and malware analysis."
   images: ["social-preview.png"]
   keywords: [security, infosec, CTF, writeups, malware analysis, web security]
@@ -30,11 +30,17 @@ params:
   ShowWordCount: true
   disableSpecial1stPost: false
 
-  homeInfoParams:
-    Title: "Akshit Kathuria"
-    Content: >
-      Security enthusiast focused on offensive security, web exploitation, and malware analysis.
-      This is where I write up the labs, CTF challenges, and hands-on experiments I work through.
+  profileMode:
+    enabled: true
+    title: "Break & Trace"
+    subtitle: "Security labs, CTF writeups and experiments, by Akshit Kathuria"
+    buttons:
+      - name: Writeups
+        url: /posts/
+      - name: Projects
+        url: /projects/
+      - name: About
+        url: /about/
 
   socialIcons:
     - name: github
@@ -57,11 +63,15 @@ menu:
       name: Writeups
       url: /posts/
       weight: 10
+    - identifier: projects
+      name: Projects
+      url: /projects/
+      weight: 20
     - identifier: tags
       name: Tags
       url: /tags/
-      weight: 20
+      weight: 30
     - identifier: about
       name: About
       url: /about/
-      weight: 30
+      weight: 40

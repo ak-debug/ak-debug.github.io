@@ -29,3 +29,7 @@ I’m also interested in how AI can improve engineering workflows. I built [AI W
 Everything on this blog is carried out in isolated lab environments or against deliberately vulnerable, legally provided targets.
 
 You can find more of my code and projects on [GitHub](https://github.com/ak-debug).
+
+Opinions here are my own and don't represent my employer.
+
+Contact: [hello@breakandtrace.com](mailto:hello@breakandtrace.com)
