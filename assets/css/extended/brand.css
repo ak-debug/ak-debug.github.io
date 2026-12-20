@@ -339,7 +339,7 @@ kbd {
 
     .bt-hop a,
     .bt-drop {
-        grid-template-columns: 2ch 9ch 1fr;
+        grid-template-columns: 2ch 10ch 1fr;
     }
 
     .hop-host {
@@ -397,6 +397,158 @@ kbd {
 
 .bt-home-topics {
     margin-top: 2.5rem;
+}
+
+/* home: whoami panel, the short version of About.
+   Phones: it sits under the traceroute, so the site sections stay near the top. */
+.bt-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "hero" "trace" "whoami" "featured" "lower";
+}
+
+.bt-hero { grid-area: hero; }
+.bt-trace { grid-area: trace; }
+.bt-whoami { grid-area: whoami; }
+.bt-featured { grid-area: featured; }
+.bt-lower { grid-area: lower; }
+
+.bt-whoami {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.bt-whoami .bt-cmd {
+    margin: 0 0 0.75rem;
+}
+
+.bt-whoami-name {
+    margin: 0 0 0.6rem;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.bt-whoami dl {
+    display: grid;
+    grid-template-columns: 6ch 1fr;
+    gap: 0.4rem 1.5ch;
+    margin: 0;
+}
+
+.bt-whoami dt {
+    color: var(--trace);
+}
+
+.bt-whoami dd {
+    margin: 0;
+    color: var(--content);
+    line-height: 1.5;
+}
+
+/* ---------- Home on a laptop: use the width the header already has ---------- */
+
+@media (min-width: 1000px) {
+    .main:has(.bt-home) {
+        max-width: calc(var(--nav-width) + var(--gap) * 2);
+    }
+
+    .bt-home {
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+        column-gap: 3.5rem;
+        grid-template-areas:
+            "hero whoami"
+            "trace trace"
+            "featured featured"
+            "lower lower";
+    }
+
+    .bt-hero,
+    .bt-whoami {
+        align-self: center;
+    }
+
+    .bt-title {
+        font-size: 5.25rem;
+    }
+
+    .bt-whoami {
+        margin-top: 0;
+    }
+
+    /* featured: a 2 x 2 grid of cards, the whole card is the link */
+    .bt-featured ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 0.75rem;
+    }
+
+    .bt-featured li {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.1rem 1.25rem;
+        background: var(--entry);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+    }
+
+    .bt-featured li:hover,
+    .bt-featured li:focus-within {
+        border-color: var(--trace);
+    }
+
+    .bt-featured li a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    .bt-featured .bt-row-topic {
+        order: -1;
+        color: var(--trace);
+    }
+
+    .bt-featured li p {
+        margin: 0;
+    }
+
+    /* recent writeups beside the topic and series index */
+    .bt-lower {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        column-gap: 3.5rem;
+    }
+
+    .bt-latest li {
+        grid-template-columns: 7ch 1fr;
+    }
+
+    .bt-latest .bt-row-topic {
+        grid-column: 2;
+    }
+
+    .bt-lower .bt-home-topics {
+        margin-top: 3.25rem;
+    }
+
+    .bt-home-topics .bt-browse p {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .bt-home-topics .bt-browse-label {
+        flex: none;
+        margin-bottom: 0.2rem;
+    }
 }
 
 /* ---------- Writeups: topic and series row ---------- */
