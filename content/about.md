@@ -38,4 +38,4 @@ You can find more of my code and projects on [GitHub](https://github.com/ak-debu
 
 Opinions here are my own and don't represent my employer.
 
-Contact: [hello@breakandtrace.com](mailto:hello@breakandtrace.com)
+Contact: [akshit@breakandtrace.com](mailto:akshit@breakandtrace.com)
