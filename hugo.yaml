@@ -51,7 +51,7 @@ params:
       url: "https://www.linkedin.com/in/akshit-kathuria/"
     - name: email
       title: Email
-      url: "mailto:hello@breakandtrace.com"
+      url: "mailto:akshit@breakandtrace.com"
 
   assets:
     disableHLJS: true
