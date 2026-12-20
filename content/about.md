@@ -22,7 +22,13 @@ Some of the topics you’ll find here:
 - **Digital forensics and malware analysis** — investigating memory dumps, code injection, hidden data and malware behaviour.
 - **CTFs and experiments** — working through web, forensics and steganography challenges.
 
-I hold **CCNP Security**, **Cisco DevNet Associate** and **Cisco Certified Specialist – Securing Networks with Cisco Firewalls** certifications. I’m continuing to build my knowledge of network security, including Cisco Secure Firewall, Cisco ISE and security solution validation.
+Most of my hands-on network security work is with firewalls, identity and VPNs, and my certifications cover the same ground:
+
+- **CCNP Security**
+- **Cisco Certified Specialist – Securing Networks with Cisco Firewalls** (Cisco Secure Firewall)
+- **Cisco Certified Specialist – Security Identity Management Implementation** (Cisco ISE)
+- **Cisco Certified Specialist – Network Security VPN Implementation**
+- **Cisco DevNet Associate**
 
 I’m also interested in how AI can improve engineering workflows. I built [AI Workbench](https://github.com/ak-debug/ai-workbench), an open-source collection of reusable AI agent skills.
 

@@ -30,18 +30,6 @@ params:
   ShowWordCount: true
   disableSpecial1stPost: false
 
-  profileMode:
-    enabled: true
-    title: "Break & Trace"
-    subtitle: "Security labs, CTF writeups and experiments, by Akshit Kathuria"
-    buttons:
-      - name: Writeups
-        url: /posts/
-      - name: Projects
-        url: /projects/
-      - name: About
-        url: /about/
-
   socialIcons:
     - name: github
       url: "https://github.com/ak-debug"
@@ -49,6 +37,7 @@ params:
   assets:
     disableHLJS: true
     favicon: "/favicon.ico"
+    theme_color: "#15202f"
 
 markup:
   highlight:

@@ -1,0 +1,55 @@
+{{- define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+
+<div class="bt-home">
+  <h1 class="bt-title">{{ site.Title }}</h1>
+  <div class="bt-intro">{{ .Content }}</div>
+
+  <nav class="bt-trace" aria-label="Site sections">
+    <p class="bt-cmd"><span aria-hidden="true">$ </span>traceroute breakandtrace.com</p>
+    <ol class="bt-hops">
+      <li class="bt-hop">
+        <a href="{{ "posts/" | relURL }}">
+          <span class="hop-n">1</span>
+          <span class="hop-host">/posts/</span>
+          <span class="hop-name">Writeups</span>
+          <span class="hop-note">{{ len $posts }} labs, CTFs and experiments</span>
+        </a>
+      </li>
+      <li class="bt-hop">
+        <a href="{{ "projects/" | relURL }}">
+          <span class="hop-n">2</span>
+          <span class="hop-host">/projects/</span>
+          <span class="hop-name">Projects</span>
+          <span class="hop-note">Tools and labs I've built</span>
+        </a>
+      </li>
+      <li class="bt-hop bt-drop" aria-hidden="true" title="Request timed out">
+        <span class="hop-n">3</span>
+        <span class="hop-stars"><span>*</span> <span>*</span> <span>*</span></span>
+      </li>
+      <li class="bt-hop">
+        <a href="{{ "about/" | relURL }}">
+          <span class="hop-n">4</span>
+          <span class="hop-host">/about/</span>
+          <span class="hop-name">About</span>
+          <span class="hop-note">Background and contact</span>
+        </a>
+      </li>
+    </ol>
+  </nav>
+
+  <section class="bt-recent" aria-labelledby="bt-recent-title">
+    <h2 id="bt-recent-title">Recent writeups</h2>
+    <ul>
+      {{- range first 4 $posts }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ul>
+    <a class="bt-all" href="{{ "posts/" | relURL }}">All {{ len $posts }} writeups</a>
+  </section>
+</div>
+{{- end }}
