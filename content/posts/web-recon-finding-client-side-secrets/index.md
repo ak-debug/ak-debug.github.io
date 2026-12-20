@@ -1,6 +1,6 @@
 ---
 title: "Web Recon: Finding Secrets in Source, robots.txt, and Client-Side Storage"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "Developers keep hiding data in places the browser can read: HTML comments, robots.txt, hidden fields, and local storage. None of it is secret. Here I reassemble a flag split across the page source, a robots.txt disallow entry, and an inspected value, and explain why client-side is never a hiding place."

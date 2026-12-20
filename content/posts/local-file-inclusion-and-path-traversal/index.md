@@ -1,6 +1,6 @@
 ---
 title: "Path Traversal and LFI: Reading Files the App Never Meant to Serve"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "When a web app takes a filename from the user and reads it off disk, a few ../ sequences can walk out of the intended directory and into anything the server can read. Here I cover path traversal end to end, including a filter-bypass trick for when the app tries to strip dangerous input, using two DD CTF challenges as worked examples."

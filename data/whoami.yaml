@@ -1,0 +1,5 @@
+# The whoami panel on the home page, one line per row, in this order.
+- label: role
+  value: "Consulting Engineer, Cisco"
+- label: certs
+  value: "CCNP Security · DevNet Associate · 3 Cisco security specialist certs"

@@ -1,6 +1,6 @@
 ---
 title: "Bypassing CSRF Token Randomization Using an XSS Flaw"
-date: 2026-11-12
+date: 2023-05-03
 lastmod: 2026-11-12
 draft: false
 summary: "Anti-CSRF tokens stop a classic cross-site request forgery attack, but they assume the attacker can't read the page. An XSS vulnerability breaks that assumption. Here I chain a stored XSS flaw on the SEED Labs Elgg platform to exfiltrate a victim's session cookie and CSRF tokens, then replay any authenticated action as them."

@@ -1,6 +1,6 @@
 ---
 title: "Repairing Corrupted PNG Files by Hand"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "A PNG that refuses to open is rarely beyond repair. Its structure is simple: an 8-byte signature followed by length-type-data-CRC chunks. Once you know that layout, you can fix a broken file in a hex editor. Here I walk through repairing a mangled signature, IHDR header, chunk name, and CRC checksums, using two forensics challenges from the bi0s DD CTF as worked examples."

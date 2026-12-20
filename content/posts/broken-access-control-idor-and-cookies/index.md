@@ -1,6 +1,6 @@
 ---
 title: "Broken Access Control: IDOR and Cookie Tampering"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "When the server trusts a value the client can change to decide who you are or what you can see, you can often just change it. Here I cover two sides of broken access control: tampering with a client-side cookie to become an admin, and incrementing an ID in the URL to read someone else's record, using two DD CTF challenges as worked examples."

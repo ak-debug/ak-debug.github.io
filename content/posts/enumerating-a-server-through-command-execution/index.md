@@ -1,6 +1,6 @@
 ---
 title: "Enumerating a Server Through an Exposed Command Interface"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "When a web app hands you the ability to run shell commands, the challenge isn't getting code execution, it's knowing how to look around. Here I cover methodical filesystem enumeration from a command primitive, including seeing past a decoy flag to a hidden one, and why exposing command execution is total compromise."

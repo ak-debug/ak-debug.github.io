@@ -1,6 +1,6 @@
 ---
 title: "Solving Classical and Homebrew Ciphers"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "Most CTF cipher challenges come down to a few ideas: modular arithmetic, substitution with a repeating key, reused XOR keystreams, and historical machines. This post covers how I identify which one I'm facing, then works through four challenges from the bi0s DD CTF: a modulo 'hash' that can be inverted, an Enigma message, a broken AES-CTR implementation, and a Vigenère cipher with an extended alphabet."

@@ -1,6 +1,6 @@
 ---
 title: "SQL Injection: Bypassing a Login with OR 1=1"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "A login form that builds its SQL query by pasting your input into a string can be talked into authenticating you as someone else. Here I walk through turning a SQL error into a login bypass with a classic OR '1'='1' payload, why it works at the query level, and how parameterised queries end the whole bug class."
