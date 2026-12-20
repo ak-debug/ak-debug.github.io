@@ -1,6 +1,6 @@
 ---
 title: "From File Upload to Remote Code Execution"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "If a web server lets you upload a file and will later execute it, an upload form becomes a way to run your own code on the server. Here I walk through confirming PHP execution with a harmless test payload and then reading a protected file, plus why 'store the upload in the webroot' is the real mistake."

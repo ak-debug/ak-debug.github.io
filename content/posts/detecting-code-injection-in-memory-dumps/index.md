@@ -1,6 +1,6 @@
 ---
 title: "Detecting Code Injection in Memory Dumps: SilentBanker and Coreflood"
-date: 2026-11-12
+date: 2023-05-06
 lastmod: 2026-11-12
 draft: false
 summary: "Banking trojans rarely run as their own process. They copy themselves into a browser and hook its functions, so the process list looks clean. Here I walk through a Volatility workflow for finding injected code in a Windows memory image: cross-checking process views, YARA hunting, malfind, apihooks, impscan, and connscan. The worked examples are Coreflood and SilentBanker, both injected into Internet Explorer."

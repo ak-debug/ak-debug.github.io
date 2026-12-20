@@ -1,6 +1,6 @@
 ---
 title: "Memory Forensics with Volatility: Reading What a RAM Dump Remembers"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "A RAM dump captures what a Windows machine was doing at one moment: running processes, open files, console history, browser history, and environment variables. This guide covers a repeatable Volatility 2 workflow, from identifying the profile with imageinfo through process listing, file recovery, console and browser history, and dumping a process for strings. Three memory forensics challenges from the bi0s DD CTF serve as worked examples."

@@ -1,6 +1,6 @@
 ---
 title: "Stealing an Admin Session with XSS and an Out-of-Band Listener"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "A feedback form that reflects your input and an admin who visits the links you submit is everything you need to steal the admin's session cookie. Here I chain an XSS payload with an out-of-band listener so the victim's browser sends their cookie to me, and explain the admin-bot pattern and the defences that break it."

@@ -94,7 +94,7 @@
     <ul>
       {{- range $recent }}
       <li>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
         {{- with .GetTerms "topics" }}<span class="bt-row-topic">{{ (index . 0).LinkTitle }}</span>{{ end }}
       </li>

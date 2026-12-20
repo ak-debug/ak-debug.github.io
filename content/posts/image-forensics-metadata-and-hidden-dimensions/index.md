@@ -1,6 +1,6 @@
 ---
 title: "Image Forensics: Metadata, Hidden Dimensions, and Layer Analysis"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "An image can hide data in its header, in its metadata, or in the pixel values themselves. Here I cover three independent techniques for finding it: rewriting the dimensions in a JPEG's SOF0 marker to reveal cropped-out rows, reading metadata with exiftool and decoding base64, and splitting an image into bit planes with Aperi'Solve. Three forensics challenges from the bi0s DD CTF serve as worked examples."

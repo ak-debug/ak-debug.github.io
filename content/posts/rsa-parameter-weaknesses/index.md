@@ -1,6 +1,6 @@
 ---
 title: "Common RSA Weaknesses: Shared Primes, Close Primes, and Bad Parameters"
-date: 2026-11-12
+date: 2023-07-11
 lastmod: 2026-11-12
 draft: false
 summary: "RSA is only as strong as the primes behind it. If two keys share a prime, or if p and q sit too close together, the modulus can be factored in seconds with a GCD or Fermat's method. Here I explain the maths behind each weakness, with clean Python solves for four crypto challenges from the bi0s DD CTF."
