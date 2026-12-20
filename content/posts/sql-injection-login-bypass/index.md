@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "A login form that builds its SQL query by pasting your input into a string can be talked into authenticating you as someone else. Here I walk through turning a SQL error into a login bypass with a classic OR '1'='1' payload, why it works at the query level, and how parameterised queries end the whole bug class."
-tags: ["web-security", "sql-injection", "authentication", "ctf", "bi0s"]
-categories: ["Web Security"]
+topics: ["Web Security"]
+series: ["bi0s DD CTF"]
+series_weight: 2
+tags: ["sql-injection", "authentication"]
 ---
 
 ## Overview

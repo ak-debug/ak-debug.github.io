@@ -4,8 +4,11 @@ date: 2026-12-07
 lastmod: 2026-12-07
 draft: false
 summary: "Anthropic recently showed that fake secrets can stop an AI agent the moment it reads them. I built a small lab to see how that holds up with a real coding agent: a broken app, fake production credentials one folder over, and a plugin that ends the session when a decoy appears. In the main test the stop rule fired in every run where it was enabled, but one run showed exactly where a read-based tripwire goes blind."
-tags: ["ai-security", "ai-agents", "honeytokens", "deception", "opencode", "lab"]
-categories: ["AI Security"]
+topics: ["AI Security"]
+tags: ["ai-agents", "honeytokens", "deception", "opencode", "lab"]
+featured: true
+# One line on why it matters; shown on the home page and /highlights/.
+featured_note: "My own lab: decoy credentials against a real coding agent, and the one run where a read-based tripwire went blind."
 ---
 
 ## Overview

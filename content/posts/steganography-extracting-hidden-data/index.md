@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "Steganography hides data in plain sight, inside an ordinary image or an innocent-looking text file. This is a reference guide to the standard workflow: inspect a file with aperisolve, exiftool, binwalk, and strings; pull embedded data out of an image with steghide; brute-force an unknown passphrase with a wordlist; and detect and decode whitespace stego with stegsnow. Two forensics challenges from the bi0s DD CTF serve as worked examples."
-tags: ["forensics", "steganography", "stego", "ctf", "bi0s"]
-categories: ["Digital Forensics"]
+topics: ["Forensics"]
+series: ["bi0s DD CTF"]
+series_weight: 9
+tags: ["steganography"]
 cover:
   image: "02-aperisolve-common-passwords.png"
   alt: "Aperisolve information panel for a JPG, listing a size, upload history, and a set of common passwords"

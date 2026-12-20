@@ -4,8 +4,11 @@ date: 2026-12-20
 lastmod: 2026-12-20
 draft: false
 summary: "PE code injection hides an attacker's code inside a trusted, signed binary by appending a new section and redirecting the entry point into it. Here I walk through doing that by hand on a real copy of PuTTY — adding the section with LordPE, hijacking the entry point in OllyDbg, popping a message box, restoring normal execution, and then swapping the payload for a Metasploit bind and reverse shell."
-tags: ["malware-analysis", "pe-injection", "windows", "reverse-engineering", "ollydbg", "shellcode", "lab"]
-categories: ["Malware Analysis"]
+topics: ["Malware and Reverse Engineering"]
+tags: ["pe-injection", "windows", "ollydbg", "shellcode", "lab"]
+featured: true
+# One line on why it matters; shown on the home page and /highlights/.
+featured_note: "Backdooring a signed binary by hand, from a new PE section to a working reverse shell."
 ---
 
 ## Overview

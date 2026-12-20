@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "Developers keep hiding data in places the browser can read: HTML comments, robots.txt, hidden fields, and local storage. None of it is secret. Here I reassemble a flag split across the page source, a robots.txt disallow entry, and an inspected value, and explain why client-side is never a hiding place."
-tags: ["web-security", "recon", "osint", "ctf", "bi0s"]
-categories: ["Web Security"]
+topics: ["Web Security"]
+series: ["bi0s DD CTF"]
+series_weight: 1
+tags: ["recon", "osint"]
 ---
 
 ## Overview

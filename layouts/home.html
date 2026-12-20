@@ -1,55 +1,89 @@
 {{- define "main" }}
 {{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $featured := where $posts "Params.featured" true }}
+{{- /* Recent leaves out what is already featured, so nothing shows twice */}}
+{{- $recent := first 4 ($posts | complement $featured) }}
 
 <div class="bt-home">
   <h1 class="bt-title">{{ site.Title }}</h1>
   <div class="bt-intro">{{ .Content }}</div>
 
+  {{- with site.Params.socialIcons }}
+  <ul class="bt-elsewhere" aria-label="Elsewhere">
+    {{- range . }}
+    <li><a href="{{ .url }}">{{ .title | default .name }}</a></li>
+    {{- end }}
+    <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
+  </ul>
+  {{- end }}
+
   <nav class="bt-trace" aria-label="Site sections">
     <p class="bt-cmd"><span aria-hidden="true">$ </span>traceroute breakandtrace.com</p>
+    {{- /* One hop per section. Highlights joins as hop 1 once its page is published.
+           The dropped hop always sits just before About. */}}
+    {{- $hops := slice }}
+    {{- with site.GetPage "/highlights" }}
+    {{- $hops = $hops | append (dict "url" "highlights/" "name" "Highlights" "note" "The work I'd point you to first") }}
+    {{- end }}
+    {{- $hops = $hops | append (dict "url" "posts/" "name" "Writeups" "note" (printf "%d labs, CTFs and experiments" (len $posts))) }}
+    {{- $hops = $hops | append (dict "url" "projects/" "name" "Projects" "note" "Tools and labs I've built") }}
+    {{- $hops = $hops | append (dict "drop" true) }}
+    {{- $hops = $hops | append (dict "url" "about/" "name" "About" "note" "Background and contact") }}
     <ol class="bt-hops">
-      <li class="bt-hop">
-        <a href="{{ "posts/" | relURL }}">
-          <span class="hop-n">1</span>
-          <span class="hop-host">/posts/</span>
-          <span class="hop-name">Writeups</span>
-          <span class="hop-note">{{ len $posts }} labs, CTFs and experiments</span>
-        </a>
-      </li>
-      <li class="bt-hop">
-        <a href="{{ "projects/" | relURL }}">
-          <span class="hop-n">2</span>
-          <span class="hop-host">/projects/</span>
-          <span class="hop-name">Projects</span>
-          <span class="hop-note">Tools and labs I've built</span>
-        </a>
-      </li>
-      <li class="bt-hop bt-drop" aria-hidden="true" title="Request timed out">
-        <span class="hop-n">3</span>
+      {{- range $i, $h := $hops }}
+      {{- $style := printf "--d: %.2fs" (add 0.2 (mul $i 0.25)) }}
+      {{- if $h.drop }}
+      <li class="bt-hop bt-drop" style="{{ $style | safeCSS }}" aria-hidden="true" title="Request timed out">
+        <span class="hop-n">{{ add $i 1 }}</span>
         <span class="hop-stars"><span>*</span> <span>*</span> <span>*</span></span>
       </li>
-      <li class="bt-hop">
-        <a href="{{ "about/" | relURL }}">
-          <span class="hop-n">4</span>
-          <span class="hop-host">/about/</span>
-          <span class="hop-name">About</span>
-          <span class="hop-note">Background and contact</span>
+      {{- else }}
+      {{- /* hops after the drop wait for its three stars */}}
+      {{- if gt $i 0 }}{{ if (index $hops (sub $i 1)).drop }}{{ $style = printf "--d: %.2fs" (add 0.2 (mul $i 0.25) 1.05) }}{{ end }}{{ end }}
+      <li class="bt-hop" style="{{ $style | safeCSS }}">
+        <a href="{{ $h.url | relURL }}">
+          <span class="hop-n">{{ add $i 1 }}</span>
+          <span class="hop-host">/{{ $h.url }}</span>
+          <span class="hop-name">{{ $h.name }}</span>
+          <span class="hop-note">{{ $h.note }}</span>
         </a>
       </li>
+      {{- end }}
+      {{- end }}
     </ol>
   </nav>
+
+  {{- with $featured }}
+  <section class="bt-recent bt-featured" aria-labelledby="bt-featured-title">
+    <h2 id="bt-featured-title">Featured</h2>
+    <ul>
+      {{- range . }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- with .Params.featured_note }}<p>{{ . }}</p>{{ end }}
+        {{- with .GetTerms "topics" }}<span class="bt-row-topic">{{ (index . 0).LinkTitle }}</span>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
 
   <section class="bt-recent" aria-labelledby="bt-recent-title">
     <h2 id="bt-recent-title">Recent writeups</h2>
     <ul>
-      {{- range first 4 $posts }}
+      {{- range $recent }}
       <li>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- with .GetTerms "topics" }}<span class="bt-row-topic">{{ (index . 0).LinkTitle }}</span>{{ end }}
       </li>
       {{- end }}
     </ul>
     <a class="bt-all" href="{{ "posts/" | relURL }}">All {{ len $posts }} writeups</a>
+  </section>
+
+  <section class="bt-recent bt-home-topics" aria-label="Topics">
+    {{ partial "browse.html" (slice "topics") }}
   </section>
 </div>
 {{- end }}

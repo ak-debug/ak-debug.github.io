@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "An image can hide data in its header, in its metadata, or in the pixel values themselves. Here I cover three independent techniques for finding it: rewriting the dimensions in a JPEG's SOF0 marker to reveal cropped-out rows, reading metadata with exiftool and decoding base64, and splitting an image into bit planes with Aperi'Solve. Three forensics challenges from the bi0s DD CTF serve as worked examples."
-tags: ["forensics", "steganography", "exif", "jpeg", "ctf", "bi0s"]
-categories: ["Digital Forensics"]
+topics: ["Forensics"]
+series: ["bi0s DD CTF"]
+series_weight: 10
+tags: ["steganography", "exif", "jpeg"]
 cover:
   image: "03-bless-sof0-original.png"
   alt: "JPEG header in the Bless hex editor with the SOF0 marker FF C0 00 11 08 highlighted"

@@ -1,0 +1,82 @@
+{{- define "main" }}
+{{- /* Highlights: the one page for resumes and LinkedIn.
+       Featured posts come from `featured: true` in a post's front matter,
+       series from the series taxonomy, projects and certs from data/. */ -}}
+{{- $featured := where (where site.RegularPages "Section" "posts") "Params.featured" true }}
+
+<article class="post-single bt-highlights">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+  </header>
+
+  <div class="post-content md-content">
+    {{ .Content }}
+  </div>
+
+  {{- with $featured }}
+  <section aria-labelledby="hl-featured">
+    <h2 id="hl-featured">Featured work</h2>
+    {{- range . }}
+    <article class="post-entry">
+      <header class="entry-header"><h2>{{ .Title }}</h2></header>
+      {{- with .Params.featured_note }}
+      <div class="entry-content"><p>{{ . }}</p></div>
+      {{- end }}
+      <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
+      <a class="entry-link" aria-label="{{ .Title | plainify }}" href="{{ .RelPermalink }}"></a>
+    </article>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- with site.Taxonomies.series }}
+  {{- $big := slice }}
+  {{- range .ByCount }}{{ if gt .Count 1 }}{{ $big = $big | append . }}{{ end }}{{ end }}
+  {{- with $big }}
+  <section aria-labelledby="hl-series">
+    <h2 id="hl-series">Series</h2>
+    {{- range . }}
+    {{- $topics := slice }}
+    {{- range .Pages }}{{ range .GetTerms "topics" }}{{ $topics = $topics | append .LinkTitle }}{{ end }}{{ end }}
+    <article class="post-entry">
+      <header class="entry-header"><h2>{{ .Page.LinkTitle }}</h2></header>
+      <div class="entry-content">
+        <p>{{ .Count }} writeups across {{ delimit ($topics | uniq) ", " " and " }}.</p>
+      </div>
+      <a class="entry-link" aria-label="{{ .Page.LinkTitle }}" href="{{ .Page.RelPermalink }}"></a>
+    </article>
+    {{- end }}
+  </section>
+  {{- end }}
+  {{- end }}
+
+  {{- with hugo.Data.projects }}
+  <section aria-labelledby="hl-built">
+    <h2 id="hl-built">Built</h2>
+    {{- range . }}{{ partial "project_card.html" . }}{{ end }}
+  </section>
+  {{- end }}
+
+  {{- with hugo.Data.certifications }}
+  <section class="md-content" aria-labelledby="hl-certs">
+    <h2 id="hl-certs">Certifications</h2>
+    <ul>
+      {{- range . }}
+      <li><strong>{{ .name }}</strong>{{ with .note }} ({{ . }}){{ end }}</li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- with site.Params.socialIcons }}
+  <section class="md-content" aria-labelledby="hl-links">
+    <h2 id="hl-links">Elsewhere</h2>
+    <ul class="bt-links">
+      {{- range . }}
+      <li><a href="{{ .url }}">{{ .title | default .name }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</article>
+{{- end }}

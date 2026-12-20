@@ -4,8 +4,11 @@ date: 2026-12-13
 lastmod: 2026-12-13
 draft: false
 summary: "Twice in one afternoon, a coding agent printed live credentials into its own context while trying to hide them. The first redaction was a sed command that macOS silently ignores. The second masked values by field name, so a key passed as a command-line argument went straight through. Here is the timeline, a two-line reproduction, and the controls that would have prevented it."
-tags: ["ai-security", "ai-agents", "secrets", "claude-code", "incident-writeup"]
-categories: ["AI Security"]
+topics: ["AI Security"]
+tags: ["ai-agents", "secrets", "claude-code", "incident-writeup"]
+featured: true
+# One line on why it matters; shown on the home page and /highlights/.
+featured_note: "A real incident from my own setup, traced to two root causes, with a two-line reproduction and the controls that stop it."
 ---
 
 ## Overview

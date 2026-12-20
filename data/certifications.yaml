@@ -1,0 +1,8 @@
+# Same wording as the About page.
+- name: "CCNP Security"
+- name: "Cisco Certified Specialist – Securing Networks with Cisco Firewalls"
+  note: "Cisco Secure Firewall"
+- name: "Cisco Certified Specialist – Security Identity Management Implementation"
+  note: "Cisco ISE"
+- name: "Cisco Certified Specialist – Network Security VPN Implementation"
+- name: "Cisco DevNet Associate"

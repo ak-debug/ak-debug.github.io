@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "A RAM dump captures what a Windows machine was doing at one moment: running processes, open files, console history, browser history, and environment variables. This guide covers a repeatable Volatility 2 workflow, from identifying the profile with imageinfo through process listing, file recovery, console and browser history, and dumping a process for strings. Three memory forensics challenges from the bi0s DD CTF serve as worked examples."
-tags: ["forensics", "memory-forensics", "volatility", "ctf", "bi0s"]
-categories: ["Digital Forensics"]
+topics: ["Forensics"]
+series: ["bi0s DD CTF"]
+series_weight: 12
+tags: ["memory-forensics", "volatility"]
 cover:
   image: "02-imageinfo-output.png"
   alt: "Volatility imageinfo output listing suggested Win7SP1x86 profiles, DTB, KDBG, processor count, and image timestamp"

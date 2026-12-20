@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "When the server trusts a value the client can change to decide who you are or what you can see, you can often just change it. Here I cover two sides of broken access control: tampering with a client-side cookie to become an admin, and incrementing an ID in the URL to read someone else's record, using two DD CTF challenges as worked examples."
-tags: ["web-security", "access-control", "idor", "cookies", "ctf", "bi0s"]
-categories: ["Web Security"]
+topics: ["Web Security"]
+series: ["bi0s DD CTF"]
+series_weight: 4
+tags: ["access-control", "idor", "cookies"]
 ---
 
 ## Overview
