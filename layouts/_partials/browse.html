@@ -1,0 +1,15 @@
+{{- /* Topic (and optionally series) links. Built from the taxonomies, so a new
+       topic or series shows up on its own. Pass a slice of taxonomy names. */ -}}
+{{- $labels := dict "topics" "Topics" "series" "Series" }}
+<nav class="bt-browse" aria-label="Browse writeups">
+  {{- range $name := . }}
+  {{- with index site.Taxonomies $name }}
+  <p>
+    <span class="bt-browse-label">{{ index $labels $name }}</span>
+    {{- range .ByCount }}
+    <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<sup>{{ .Count }}</sup></a>
+    {{- end }}
+  </p>
+  {{- end }}
+  {{- end }}
+</nav>

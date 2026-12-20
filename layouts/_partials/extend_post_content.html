@@ -1,0 +1,26 @@
+{{- /* Series box after the post body: where this post sits in its series.
+       Term .Pages are sorted by series_weight. Hidden for a series of one. */ -}}
+{{- $page := . }}
+{{- range .GetTerms "series" }}
+{{- $parts := .Pages }}
+{{- if gt (len $parts) 1 }}
+{{- $n := 0 }}
+{{- range $i, $p := $parts }}{{ if eq $p $page }}{{ $n = add $i 1 }}{{ end }}{{ end }}
+<aside class="bt-series" aria-label="Series">
+  <p class="bt-series-head">
+    Part {{ $n }} of {{ len $parts }} in <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+  </p>
+  <details>
+    <summary>All parts</summary>
+    <ol>
+      {{- range $parts }}
+      <li>
+        {{- if eq . $page }}<span aria-current="page">{{ .Title }}</span>
+        {{- else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end -}}
+      </li>
+      {{- end }}
+    </ol>
+  </details>
+</aside>
+{{- end }}
+{{- end }}

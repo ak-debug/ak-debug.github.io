@@ -4,8 +4,8 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "Anti-CSRF tokens stop a classic cross-site request forgery attack, but they assume the attacker can't read the page. An XSS vulnerability breaks that assumption. Here I chain a stored XSS flaw on the SEED Labs Elgg platform to exfiltrate a victim's session cookie and CSRF tokens, then replay any authenticated action as them."
-tags: ["web-security", "xss", "csrf", "seed-labs"]
-categories: ["Web Security"]
+topics: ["Web Security"]
+tags: ["xss", "csrf"]
 cover:
   image: "listener-capture.png"
   alt: "Netcat listener receiving the victim's CSRF tokens and session cookie"

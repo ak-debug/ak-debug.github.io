@@ -8,6 +8,14 @@ buildDrafts: false
 buildFuture: false
 pygmentsUseClasses: true
 
+# topics: what a post is about (one per post)
+# series: a body of work read in order; order with series_weight
+# tags:   tools and techniques only, never a topic name
+taxonomies:
+  topic: topics
+  series: series
+  tag: tags
+
 minify:
   disableXML: true
   minifyOutput: true
@@ -30,9 +38,17 @@ params:
   ShowWordCount: true
   disableSpecial1stPost: false
 
+  # Shown under the home intro and under "Elsewhere" on /highlights/.
   socialIcons:
     - name: github
+      title: GitHub
       url: "https://github.com/ak-debug"
+    - name: linkedin
+      title: LinkedIn
+      url: "https://www.linkedin.com/in/akshit-kathuria/"
+    - name: email
+      title: Email
+      url: "mailto:hello@breakandtrace.com"
 
   assets:
     disableHLJS: true
@@ -56,10 +72,6 @@ menu:
       name: Projects
       url: /projects/
       weight: 20
-    - identifier: tags
-      name: Tags
-      url: /tags/
-      weight: 30
     - identifier: about
       name: About
       url: /about/

@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "When a web app takes a filename from the user and reads it off disk, a few ../ sequences can walk out of the intended directory and into anything the server can read. Here I cover path traversal end to end, including a filter-bypass trick for when the app tries to strip dangerous input, using two DD CTF challenges as worked examples."
-tags: ["web-security", "path-traversal", "lfi", "ctf", "bi0s"]
-categories: ["Web Security"]
+topics: ["Web Security"]
+series: ["bi0s DD CTF"]
+series_weight: 5
+tags: ["path-traversal", "lfi"]
 ---
 
 ## Overview

@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "A file sent over the network never shows up as one neat packet. It is split across many packets, and to recover it you have to pick out the right ones, put them in order, and join their payloads. Here I cover how that works for TCP streams and for data smuggled one byte at a time through ICMP echo payloads, using Wireshark and Scapy on four network-forensics challenges from the bi0s DD CTF."
-tags: ["network-security", "forensics", "pcap", "wireshark", "scapy", "ctf", "bi0s"]
-categories: ["Network Security"]
+topics: ["Forensics"]
+series: ["bi0s DD CTF"]
+series_weight: 13
+tags: ["pcap", "wireshark", "scapy"]
 cover:
   image: "07-protocol-crackdown-filtered.png"
   alt: "Wireshark filtered to ip.src == 193.11.11.11 and tcp, listing TCP SYN packets that each carry 733 bytes of a PNG file"

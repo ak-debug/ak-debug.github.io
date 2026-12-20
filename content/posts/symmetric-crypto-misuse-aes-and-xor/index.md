@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "AES is not broken, but code that uses it often is. Here I explain why reusing the key as the CBC initialisation vector can hand an attacker the key itself, and why home-made XOR ciphers fall to known plaintext and key reuse. Each mistake comes with a working Python demonstration, the correct pattern, and a worked example from the bi0s DD CTF."
-tags: ["cryptography", "aes", "xor", "ctf", "bi0s"]
-categories: ["Cryptography"]
+topics: ["Cryptography"]
+series: ["bi0s DD CTF"]
+series_weight: 15
+tags: ["aes", "xor"]
 ---
 
 ## Overview

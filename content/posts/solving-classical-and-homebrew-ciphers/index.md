@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "Most CTF cipher challenges come down to a few ideas: modular arithmetic, substitution with a repeating key, reused XOR keystreams, and historical machines. This post covers how I identify which one I'm facing, then works through four challenges from the bi0s DD CTF: a modulo 'hash' that can be inverted, an Enigma message, a broken AES-CTR implementation, and a Vigenère cipher with an extended alphabet."
-tags: ["cryptography", "ciphers", "ctf", "bi0s"]
-categories: ["Cryptography"]
+topics: ["Cryptography"]
+series: ["bi0s DD CTF"]
+series_weight: 14
+tags: ["ciphers"]
 ---
 
 ## Overview

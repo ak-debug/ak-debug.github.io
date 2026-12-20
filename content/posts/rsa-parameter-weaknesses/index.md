@@ -4,8 +4,10 @@ date: 2026-11-12
 lastmod: 2026-11-12
 draft: false
 summary: "RSA is only as strong as the primes behind it. If two keys share a prime, or if p and q sit too close together, the modulus can be factored in seconds with a GCD or Fermat's method. Here I explain the maths behind each weakness, with clean Python solves for four crypto challenges from the bi0s DD CTF."
-tags: ["cryptography", "rsa", "ctf", "bi0s"]
-categories: ["Cryptography"]
+topics: ["Cryptography"]
+series: ["bi0s DD CTF"]
+series_weight: 16
+tags: ["rsa"]
 ---
 
 ## Overview
