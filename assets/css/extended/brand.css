@@ -23,6 +23,7 @@
     --trace: #0b7f86;
     --break: #946500;
     --break-fill: #f5c451;
+    --logo-caret: #d9a21b;
 }
 
 :root[data-theme="dark"] {
@@ -39,6 +40,7 @@
     --trace: #3ccfd4;
     --break: #f5c451;
     --break-fill: #f5c451;
+    --logo-caret: #f5c451;
 }
 
 /* ---------- Site-wide ---------- */
@@ -80,6 +82,12 @@ kbd {
 .logo a {
     font-size: 26px;
     letter-spacing: 0.01em;
+}
+
+/* The bt ^ mark before the site title: sit the letters on the title's baseline, caret hanging below. */
+.logo a .bt-mark {
+    border-radius: 0;
+    transform: translateY(3px);
 }
 
 .post-title,
