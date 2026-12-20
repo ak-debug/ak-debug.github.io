@@ -13,7 +13,6 @@
     {{- range . }}
     <li><a href="{{ .url }}">{{ .title | default .name }}</a></li>
     {{- end }}
-    <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
   </ul>
   {{- end }}
 
