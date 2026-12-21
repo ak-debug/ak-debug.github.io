@@ -1,0 +1,18 @@
+{{- /* whoami: the short version of About. Fixed rows come from data/whoami.yaml,
+       focus and lab are counted from the site so they never go stale. */}}
+<aside class="bt-whoami" aria-label="About me in brief">
+  <p class="bt-cmd"><span aria-hidden="true">$ </span>whoami</p>
+  <p class="bt-whoami-name">{{ site.Params.author }}</p>
+  <dl>
+    {{- range hugo.Data.whoami }}
+    <dt>{{ .label }}</dt><dd>{{ .value }}</dd>
+    {{- end }}
+    {{- with site.Taxonomies.topics }}
+    {{- $names := slice }}
+    {{- range .ByCount }}{{ $names = $names | append .Page.LinkTitle }}{{ end }}
+    <dt>focus</dt><dd>{{ delimit $names " · " }}</dd>
+    {{- end }}
+    <dt>lab</dt>
+    <dd>{{ len (where site.RegularPages "Section" "posts") }} writeups · {{ len hugo.Data.projects }} projects{{ with site.Taxonomies.series }} · {{ len . }} series{{ end }}</dd>
+  </dl>
+</aside>

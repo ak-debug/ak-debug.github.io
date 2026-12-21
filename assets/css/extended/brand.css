@@ -678,3 +678,197 @@ kbd {
         grid-row: auto;
     }
 }
+
+/* ---------- About: whoami panel and links beside the text ---------- */
+
+.bt-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "side" "body";
+}
+
+.bt-about-head { grid-area: head; margin-inline: 0; }
+.bt-about-side { grid-area: side; }
+.bt-about-body { grid-area: body; }
+
+.bt-about-side .bt-whoami {
+    margin-top: 0.5rem;
+}
+
+/* ---------- Inner pages on a laptop: the header's width, not the reading width ---------- */
+
+@media (min-width: 1000px) {
+    .main:has(.bt-wide),
+    body.list .main:has(> .post-entry) {
+        max-width: calc(var(--nav-width) + var(--gap) * 2);
+    }
+
+    /* writeup lists (all, by topic, by series): two cards a row */
+    body.list .main:has(> .post-entry) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+        align-content: start;
+    }
+
+    body.list .main:has(> .post-entry) > :not(.post-entry) {
+        grid-column: 1 / -1;
+        margin-inline: 0;
+    }
+
+    /* projects and highlights: the same two-a-row cards; an odd one out takes the full row */
+    .bt-cards {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .bt-cards > .post-entry:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    body.list .main > .post-entry,
+    .bt-cards > .post-entry {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+    }
+
+    /* project and highlight notes are short: show them whole */
+    .bt-cards .entry-content {
+        -webkit-line-clamp: unset;
+    }
+
+    body.list .main > .post-entry .entry-footer,
+    .bt-cards > .post-entry .entry-footer {
+        margin-top: auto;
+        padding-top: 0.5rem;
+    }
+
+    /* highlights: the intro keeps the reading width, certifications beside the links */
+    .bt-highlights .post-content {
+        max-width: var(--main-width);
+    }
+
+    .bt-hl-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        column-gap: 3.5rem;
+    }
+
+    .md-content .bt-links {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* about: text on the left, the panel stays in view on the right */
+    .bt-about {
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        grid-template-areas: "head head" "body side";
+        column-gap: 3.5rem;
+    }
+
+    .bt-about-side {
+        align-self: start;
+        position: sticky;
+        top: 1.5rem;
+        margin-top: 30px;
+    }
+
+    .bt-about-side .bt-whoami {
+        margin-top: 0;
+    }
+
+    .bt-about-side .bt-whoami dl {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .bt-about-side .bt-whoami dd {
+        margin-bottom: 0.6rem;
+    }
+}
+
+/* ---------- Posts on a wide screen: table of contents beside the text ---------- */
+
+@media (min-width: 1100px) {
+    .main:has(.post-single > .toc) {
+        max-width: calc(var(--nav-width) + var(--gap) * 2);
+    }
+
+    .post-single:has(> .toc) {
+        display: grid;
+        grid-template-columns: minmax(0, var(--main-width)) minmax(0, 1fr);
+        column-gap: 3rem;
+    }
+
+    .post-single:has(> .toc) > * {
+        grid-column: 1;
+    }
+
+    .post-single > details.toc {
+        grid-column: 2;
+        grid-row: 1 / span 8;
+        align-self: start;
+        position: sticky;
+        top: 1.5rem;
+        max-height: calc(100vh - 3rem);
+        overflow-y: auto;
+        margin: 0;
+        padding-left: 1rem;
+        background: none;
+        border: 0;
+        border-left: 1px solid var(--border);
+        border-radius: 0;
+    }
+
+    .post-single > details.toc summary {
+        padding: 0;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--secondary);
+    }
+
+    .post-single > details.toc summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .post-single > details.toc[open] summary {
+        pointer-events: none;
+    }
+
+    .post-single > details.toc .title {
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .post-single > details.toc .inner {
+        margin: 0.6rem 0 0;
+        padding: 0;
+        font-size: 0.875rem;
+        line-height: 1.45;
+    }
+
+    .post-single > details.toc ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .post-single > details.toc li {
+        margin: 0.4rem 0;
+    }
+
+    .post-single > details.toc li ul {
+        margin-inline-start: 0.85rem;
+    }
+
+    .post-single > details.toc a {
+        color: var(--secondary);
+    }
+
+    .post-single > details.toc a:hover,
+    .post-single > details.toc a[aria-current] {
+        color: var(--trace);
+    }
+}

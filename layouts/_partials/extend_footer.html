@@ -1,0 +1,32 @@
+{{- /* Posts on a wide screen: the table of contents stays open beside the text
+       and marks the section being read. The layout itself is in brand.css. */ -}}
+{{- if and .IsPage (.Param "ShowToc") }}
+<script>
+  (function () {
+    const toc = document.querySelector(".post-single > .toc");
+    if (!toc) return;
+
+    const wide = window.matchMedia("(min-width: 1100px)");
+    function fit() {
+      toc.open = wide.matches;
+    }
+    fit();
+    wide.addEventListener("change", fit);
+
+    const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+    const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    function mark() {
+      let current = -1;
+      heads.forEach((h, i) => {
+        if (h && h.getBoundingClientRect().top < 120) current = i;
+      });
+      links.forEach((a, i) => {
+        if (i === current) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    mark();
+    window.addEventListener("scroll", mark, { passive: true });
+  })();
+</script>
+{{- end }}

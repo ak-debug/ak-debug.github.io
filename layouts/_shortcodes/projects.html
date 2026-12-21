@@ -1,4 +1,6 @@
 {{- /* Every project in data/projects.yaml, as post-entry cards. */ -}}
+<div class="bt-cards bt-wide">
 {{- range hugo.Data.projects }}
 {{ partial "project_card.html" . }}
 {{- end }}
+</div>
