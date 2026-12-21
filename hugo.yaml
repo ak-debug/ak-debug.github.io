@@ -8,6 +8,10 @@ buildDrafts: false
 buildFuture: false
 pygmentsUseClasses: true
 
+# One page for every writeup list, so nobody has to click "Next page" to see it all.
+pagination:
+  pagerSize: 50
+
 # topics: what a post is about (one per post)
 # series: a body of work read in order; order with series_weight
 # tags:   tools and techniques only, never a topic name

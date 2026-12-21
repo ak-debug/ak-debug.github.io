@@ -1,6 +1,6 @@
 ---
 title: "About"
-layout: "single"
+layout: "about"
 url: "/about/"
 summary: "About Akshit Kathuria"
 ShowToc: false

@@ -1,0 +1,25 @@
+{{- define "main" }}
+{{- /* About: the text, with the whoami panel and contact links beside it on a laptop.
+       On a phone the panel sits under the title, as the short version. */ -}}
+<div class="bt-about bt-wide">
+  <header class="post-header bt-about-head">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+  </header>
+
+  <div class="bt-about-side">
+    {{- partial "whoami.html" . }}
+    {{- with site.Params.socialIcons }}
+    <ul class="bt-elsewhere" aria-label="Elsewhere">
+      {{- range . }}
+      <li><a href="{{ .url }}">{{ .title | default .name }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+
+  <div class="post-content md-content bt-about-body">
+    {{- partial "anchored_headings.html" .Content -}}
+  </div>
+</div>
+{{- end }}

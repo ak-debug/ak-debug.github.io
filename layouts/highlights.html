@@ -4,7 +4,7 @@
        series from the series taxonomy, projects and certs from data/. */ -}}
 {{- $featured := where (where site.RegularPages "Section" "posts") "Params.featured" true }}
 
-<article class="post-single bt-highlights">
+<article class="post-single bt-highlights bt-wide">
   <header class="post-header">
     <h1 class="post-title">{{ .Title }}</h1>
   </header>
@@ -16,6 +16,7 @@
   {{- with $featured }}
   <section aria-labelledby="hl-featured">
     <h2 id="hl-featured">Featured work</h2>
+    <div class="bt-cards">
     {{- range . }}
     <article class="post-entry">
       <header class="entry-header"><h2>{{ .Title }}</h2></header>
@@ -26,6 +27,7 @@
       <a class="entry-link" aria-label="{{ .Title | plainify }}" href="{{ .RelPermalink }}"></a>
     </article>
     {{- end }}
+    </div>
   </section>
   {{- end }}
 
@@ -35,6 +37,7 @@
   {{- with $big }}
   <section aria-labelledby="hl-series">
     <h2 id="hl-series">Series</h2>
+    <div class="bt-cards">
     {{- range . }}
     {{- $topics := slice }}
     {{- range .Pages }}{{ range .GetTerms "topics" }}{{ $topics = $topics | append .LinkTitle }}{{ end }}{{ end }}
@@ -46,6 +49,7 @@
       <a class="entry-link" aria-label="{{ .Page.LinkTitle }}" href="{{ .Page.RelPermalink }}"></a>
     </article>
     {{- end }}
+    </div>
   </section>
   {{- end }}
   {{- end }}
@@ -53,10 +57,13 @@
   {{- with hugo.Data.projects }}
   <section aria-labelledby="hl-built">
     <h2 id="hl-built">Built</h2>
+    <div class="bt-cards">
     {{- range . }}{{ partial "project_card.html" . }}{{ end }}
+    </div>
   </section>
   {{- end }}
 
+  <div class="bt-hl-pair">
   {{- with hugo.Data.certifications }}
   <section class="md-content" aria-labelledby="hl-certs">
     <h2 id="hl-certs">Certifications</h2>
@@ -78,5 +85,6 @@
     </ul>
   </section>
   {{- end }}
+  </div>
 </article>
 {{- end }}
