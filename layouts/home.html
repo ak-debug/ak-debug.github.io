@@ -7,6 +7,8 @@
 <div class="bt-home">
   <div class="bt-hero">
     <h1 class="bt-title">{{ site.Title }}</h1>
+    {{- /* the tagline: the break half in yellow, the trace half in aqua */}}
+    <p class="bt-tagline"><span class="bt-tag-break">Find the break.</span> <span class="bt-tag-trace">Follow the trace.</span></p>
     <div class="bt-intro">{{ .Content }}</div>
 
     {{- with site.Params.socialIcons }}
@@ -29,7 +31,7 @@
     {{- with site.GetPage "/highlights" }}
     {{- $hops = $hops | append (dict "url" "highlights/" "name" "Highlights" "note" "The work I'd point you to first") }}
     {{- end }}
-    {{- $hops = $hops | append (dict "url" "posts/" "name" "Writeups" "note" (printf "%d labs, CTFs and experiments" (len $posts))) }}
+    {{- $hops = $hops | append (dict "url" "posts/" "name" "Writeups" "note" (printf "%d articles, labs and CTFs" (len $posts))) }}
     {{- $hops = $hops | append (dict "url" "projects/" "name" "Projects" "note" "Tools and labs I've built") }}
     {{- $hops = $hops | append (dict "drop" true) }}
     {{- $hops = $hops | append (dict "url" "about/" "name" "About" "note" "Background and contact") }}
