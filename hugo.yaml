@@ -30,9 +30,9 @@ params:
   label:
     # The bt ^ mark (lowercase bt, Cisco IOS error caret under the t), inline so it follows the theme colours.
     iconSVG: '<svg class="bt-mark" aria-hidden="true" width="30" height="39" viewBox="11 5 42 55" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="var(--trace)" stroke-width="5.2" d="M15.5 9V40.5M43 11.5V34.5A6 6 0 0 0 49 40.5M36.5 21H50"/><circle cx="24.5" cy="32.25" r="8.25" stroke="var(--trace)" stroke-width="5.2"/><path stroke="var(--logo-caret)" stroke-width="4.8" d="M37 55L43 47.5L49 55"/></svg>'
-  description: "Security writeups, CTF solutions, and notes on offensive security and malware analysis."
+  description: "Find the break. Follow the trace. Hands-on articles on networking, security, AI and all in between."
   images: ["social-preview.png"]
-  keywords: [security, infosec, CTF, writeups, malware analysis, web security]
+  keywords: [networking, network security, security, AI security, infosec, CTF, writeups, malware analysis, web security]
   author: Akshit Kathuria
   defaultTheme: auto
   ShowReadingTime: true

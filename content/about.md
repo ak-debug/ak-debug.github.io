@@ -12,14 +12,16 @@ ShowWordCount: false
 
 I’m Akshit Kathuria, a Consulting Engineer at Cisco working across enterprise networking, network validation, security and automation. I enjoy turning complex network scenarios into repeatable tests, troubleshooting failures and understanding how different components interact.
 
-Outside my day-to-day work, I spend time exploring the security questions that make me curious. That’s what this blog is for.
+Outside my day-to-day work, I spend time exploring the networking, security and AI questions that make me curious. That’s what this blog is for.
 
 Here I share the labs, CTF challenges and hands-on experiments I work through. I like to go beyond the steps and explain **what I found, why it worked and what I learned along the way**.
 
 Some of the topics you’ll find here:
 
+- **Networking** — how protocols and network designs behave, and how they break, from packet captures to the lab.
 - **Web security** — exploring vulnerabilities such as XSS, CSRF, SQL injection and access control flaws.
 - **Digital forensics and malware analysis** — investigating memory dumps, code injection, hidden data and malware behaviour.
+- **AI security** — testing how AI agents and tools fail, from honeytokens to redaction that silently doesn’t happen.
 - **CTFs and experiments** — working through web, forensics and steganography challenges.
 
 Most of my hands-on network security work is with firewalls, identity and VPNs, and my certifications cover the same ground:

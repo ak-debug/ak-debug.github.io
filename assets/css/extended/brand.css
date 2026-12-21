@@ -132,13 +132,31 @@ kbd {
     padding-top: calc(var(--gap) * 2);
 }
 
+/* The big home heading in the same lettering as the header title. */
 .bt-title {
-    font-family: var(--font-display);
+    font-family: "Quicksand", var(--font-display);
     font-weight: 700;
-    font-size: clamp(3.25rem, 11vw, 5.75rem);
+    font-size: clamp(2.5rem, 11vw, 5.25rem);
     line-height: 0.95;
-    letter-spacing: -0.015em;
-    color: var(--primary);
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+    color: var(--break);
+}
+
+.bt-tagline {
+    margin-top: 0.9rem;
+    font-family: "Quicksand", var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+    line-height: 1.3;
+}
+
+.bt-tag-break {
+    color: var(--break);
+}
+
+.bt-tag-trace {
+    color: var(--trace);
 }
 
 .bt-intro p {
@@ -478,8 +496,9 @@ kbd {
         align-self: center;
     }
 
+    /* small enough that "break & trace" stays on one line beside the whoami panel */
     .bt-title {
-        font-size: 5.25rem;
+        font-size: min(4.75rem, 7.2vw);
     }
 
     .bt-whoami {

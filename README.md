@@ -1,6 +1,6 @@
 # ak-debug.github.io
 
-Source for my personal security blog, built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme. Published at <https://breakandtrace.com/>.
+Source for Break & Trace, my blog on networking, security and AI, built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme. Published at <https://breakandtrace.com/>.
 
 ## Local development
 
