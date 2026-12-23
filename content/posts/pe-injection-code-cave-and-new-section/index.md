@@ -45,13 +45,9 @@ Before changing anything I needed to see how PuTTY is laid out. **LordPE** shows
 
 ![LordPE PE editor showing PuTTY's section table](04.png "The section table: this is what any new section I add has to slot into.")
 
-The plan, drawn out: hijack the entry point so it jumps into code I control, run my code, then jump back into the original flow so PuTTY still starts normally.
-
-![Hand-drawn plan: entry point jumps to injected code, then returns](05.png)
+The plan: hijack the entry point so it jumps into code I control, run my code, then jump back into the original flow so PuTTY still starts normally.
 
 There are two ways to get room for injected code. **Finding a code cave** reuses free space that already exists inside the executable — no change in file size, but a cave big enough for a real payload can be fiddly to find. **Adding a new section** appends a brand-new section to the binary, guaranteeing free space to write into. I went with the second: easier to follow, and the rest of this uses it.
-
-![Hand-drawn: new section appended, entry point jumps into NEWSEC](06.png)
 
 ### Orienting in OllyDbg
 

@@ -714,6 +714,40 @@ kbd {
     margin-top: 0.5rem;
 }
 
+/* ---------- Project cards: drop the article spacing the theme gives headings and text ---------- */
+
+.md-content .bt-cards .entry-header h2 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.md-content .bt-cards .entry-content p {
+    margin: 0;
+}
+
+/* ---------- 404 ---------- */
+
+.bt-404 {
+    padding-top: calc(var(--gap) * 3);
+}
+
+.bt-404-code {
+    font-family: var(--font-mono);
+    color: var(--secondary);
+}
+
+.bt-404 h1 {
+    font-family: var(--font-display);
+    font-size: 40px;
+    margin: 0.5rem 0 1rem;
+}
+
+.bt-404 a {
+    color: var(--trace);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+}
+
 /* ---------- Inner pages on a laptop: the header's width, not the reading width ---------- */
 
 @media (min-width: 1000px) {

@@ -261,15 +261,15 @@ python2 vol.py -f ch4ll.raw --profile=Win7SP1x86 memdump -p 1196 --dump-dir ./du
 strings dumpdir/1196.dmp | grep -i "paste"
 ```
 
-![The dumpdir contains 1196.dmp and executable.1644.exe, then 'strings 1196.dmp | grep paste' prints many pastebin.com references including the URL https://pastebin.com/2FA017n7](19-strings-pastebin.png "strings over the dumped process memory. Among the pastebin.com noise is a specific paste URL: pastebin.com/2FA017n7.")
+![The dumpdir contains 1196.dmp and executable.1644.exe, then 'strings 1196.dmp | grep paste' prints many pastebin.com references including the URL https://pastebin.com/2FA017n7](18-strings-pastebin.png "strings over the dumped process memory. Among the pastebin.com noise is a specific paste URL: pastebin.com/2FA017n7.")
 
 Most of the hits are generic `pastebin.com` references, but one is a specific paste: `https://pastebin.com/2FA017n7`. Opening it shows a locked paste that asks for a password:
 
-![A pastebin.com/2FA017n7 'Locked Paste' page with an 'Enter password' field and an 'Unlock The Paste' button](20-pastebin-locked.png "The paste is locked. This is where the decrypted key from the environment variable is used.")
+![A pastebin.com/2FA017n7 'Locked Paste' page with an 'Enter password' field and an 'Unlock The Paste' button](19-pastebin-locked.png "The paste is locked. This is where the decrypted key from the environment variable is used.")
 
 I entered the decoded key, `azraelknightdfir`, and the paste unlocked to reveal the flag:
 
-![The unlocked pastebin paste by user bi0s, dated June 11 2023, with its single line of text (the flag) blacked out](21-pastebin-flag.png "Unlocked with azraelknightdfir, the paste by user 'bi0s' contains the flag (redacted).")
+![The unlocked pastebin paste by user bi0s, dated June 11 2023, with its single line of text (the flag) blacked out](20-pastebin-flag.png "Unlocked with azraelknightdfir, the paste by user 'bi0s' contains the flag (redacted).")
 
 So "the analyst" chained five of the techniques above: `filescan` and `dumpfiles` to recover a zip, John to crack it, `envars` to find a cipher key, a Vigenere decode to turn that key into a password, and `memdump` plus `strings` to pull a URL out of a Chrome process.
 

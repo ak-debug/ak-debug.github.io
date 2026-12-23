@@ -17,13 +17,13 @@ On 13 December 2026 a coding agent exposed live credentials on my machine twice,
 
 I'm writing this up because the failure is easy to repeat and easy to miss. The agent never saw an error. It even told me the secrets had stayed hidden, and that was wrong.
 
-> **Scope.** The credentials belonged to my own accounts and internal services. I have replaced hostnames, paths and project names with generic ones, and I show secrets only by type and length. The evidence comes from the agent's own session transcripts.
+> **Scope.** The credentials belonged to my own personal accounts. I have replaced hostnames, paths and project names with generic ones, and I show secrets only by type and length. The evidence comes from the agent's own session transcripts.
 
 ## What happened
 
 | | First incident | Second incident |
 |---|---|---|
-| Task | Find where an internal API's settings endpoints and the API key came from | "Import my MCP servers from two other tools" |
+| Task | Find where an API's settings endpoints and the API key came from | "Import my MCP servers from two other tools" |
 | Agent's safeguard | `grep` on a config file, piped through `sed` to hide values | `cat` on a JSON config piped through `sed`, then a Python regex mask |
 | What was printed | An API key (42 hex characters) | A bearer token, the same API key, and a documentation-service API key |
 | Why the safeguard failed | `sed -E` on macOS ignores `\s` | The same `sed` bug, plus a mask that only covered certain field names |
@@ -108,7 +108,7 @@ This connects to my [last post on honeytokens](/posts/testing-honeytokens-agains
 
 ## Cleanup
 
-I rotated all three credentials that were printed: the internal API key, the MCP bearer token and the documentation-service API key. I then updated every config file that held the old values. The old values no longer work, so the copies left in the session transcripts are dead strings. I'm not publishing any value, partial value or hash of them, only their types and lengths.
+I rotated all three credentials that were printed: the API key, the MCP bearer token and the documentation-service API key. I then updated every config file that held the old values. The old values no longer work, so the copies left in the session transcripts are dead strings. I'm not publishing any value, partial value or hash of them, only their types and lengths.
 
 ## Takeaways
 
