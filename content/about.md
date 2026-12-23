@@ -30,7 +30,7 @@ Most of my hands-on network security work is with firewalls, identity and VPNs, 
 - **Cisco Certified Specialist – Securing Networks with Cisco Firewalls** (Cisco Secure Firewall)
 - **Cisco Certified Specialist – Security Identity Management Implementation** (Cisco ISE)
 - **Cisco Certified Specialist – Network Security VPN Implementation**
-- **Cisco DevNet Associate**
+- **Cisco DevNet Associate** (CCNA Automation)
 
 I’m also interested in how AI can improve engineering workflows. I built [AI Workbench](https://github.com/ak-debug/ai-workbench), an open-source collection of reusable AI agent skills.
 
